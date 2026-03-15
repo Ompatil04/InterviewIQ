@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  body {
+    @apply antialiased font-sans;
+    background-color: #111111;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(20, 184, 166, 0.06) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  ::-webkit-scrollbar       { @apply w-1.5; }
+  ::-webkit-scrollbar-track { background: #1a1a1a; }
+  ::-webkit-scrollbar-thumb { background: #2d2d2d; border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+}
+
+@layer components {
+
+  /* ── Glassmorphism Card ─────────────────────────────── */
+  .card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    padding: 1.5rem;
+  }
+
+  /* ── Hoverable Glass Card ───────────────────────────── */
+  .card-hover {
+    background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .card-hover:hover {
+    background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(20,184,166,0.06));
+    border-color: rgba(16, 185, 129, 0.4);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+    transform: translateY(-1px);
+  }
+
+  /* ── Selected Card ──────────────────────────────────── */
+  .card-selected {
+    background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(20,184,166,0.08)) !important;
+    border-color: rgba(16, 185, 129, 0.5) !important;
+    box-shadow: 0 0 24px rgba(16, 185, 129, 0.15), inset 0 1px 0 rgba(255,255,255,0.1) !important;
+  }
+
+  /* ── Primary Button ─────────────────────────────────── */
+  .btn {
+    @apply px-5 py-2.5 rounded-xl font-semibold transition-all duration-200
+           disabled:opacity-40 disabled:cursor-not-allowed active:scale-95;
+  }
+  .btn-primary {
+    @apply btn text-white;
+    background: linear-gradient(135deg, #10b981, #14b8a6);
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #059669, #0d9488);
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.45);
+    transform: translateY(-1px);
+  }
+
+  /* ── Ghost Button ───────────────────────────────────── */
+  .btn-ghost {
+    @apply btn text-gray-300;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.04);
+  }
+  .btn-ghost:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(16, 185, 129, 0.3);
+  }
+
+  /* ── Badge ──────────────────────────────────────────── */
+  .badge {
+    @apply text-xs font-semibold border rounded-full px-3 py-1;
+  }
+
+  /* ── Input / Textarea ───────────────────────────────── */
+  .input-base {
+    @apply w-full rounded-xl p-4 placeholder-gray-600 resize-none
+           focus:outline-none transition-all duration-200;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: #e5e7eb;
+  }
+  .input-base:focus {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+  }
+
+  /* ── Glow Effects ───────────────────────────────────── */
+  .glow-emerald {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+  }
+  .glow-teal {
+    box-shadow: 0 0 20px rgba(20, 184, 166, 0.2);
+  }
+
+  /* ── Gradient Text ──────────────────────────────────── */
+  .text-gradient {
+    background: linear-gradient(135deg, #34d399, #2dd4bf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
